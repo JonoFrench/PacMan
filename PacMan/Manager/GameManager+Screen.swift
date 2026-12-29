@@ -57,6 +57,7 @@ extension GameManager {
         if let pacManSprite {
             if frightState {
                 pacManSprite.speedMultiplier = level < 5 ? frightPacForLevel[level] : 1.0
+                return
             }
             if level >= 20 {
                 pacManSprite.speedMultiplier = dotEaten ? 0.79 : 0.9
@@ -83,8 +84,8 @@ extension GameManager {
                 ghost.speedMultiplier = 1.25
                 continue
             }
-        let column = Int(ghost.position.x / tileSize)
-        let row = Int(ghost.position.y / tileSize)
+            let column = Int(ghost.position.x / tileSize)
+            let row = Int(ghost.position.y / tileSize)
             //is in the tunnel?
             let isInTunnel = row == GameConstants.Screen.TunnelRow && ((0...5).contains(column) || (22...28).contains(column))
             if isInTunnel {
@@ -98,6 +99,7 @@ extension GameManager {
             } else {
                 ghost.speedMultiplier = frightState ? 0.60 : 0.95
             }
+            print("\(ghost.ghost) speed \(ghost.speedMultiplier)")
         }
     }
     

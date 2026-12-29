@@ -68,7 +68,7 @@ extension GameManager {
                 if ghost.position.x < -20 {
                     ghost.direction = .right
                     ghost.ghostState = .scared
-                    ghost.speedMultiplier = 0.8
+                    ghost.speedMultiplier = metrics.isPad ? 0.85 : 0.8
                     pacManSprite.setBig()
                 }
                 if ghost.direction == .right && pacManSprite.position.x > metrics.width + 60 {

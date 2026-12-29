@@ -67,7 +67,9 @@ struct GameView: View {
                 FruitCollectedView()
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            ControlView()
+            if !manager.padPlay {
+                ControlView()
+            }
         }
     }
 }

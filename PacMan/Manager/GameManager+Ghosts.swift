@@ -120,24 +120,6 @@ extension GameManager {
                 break
             }
         }
-
-        ghost.move(deltaTime: dt)
-        // Don't make multiple decisions on the same tile
-//        if column != ghost.lastDecisionColumn ||
-//            row != ghost.lastDecisionRow {
-//            
-//            ghost.snapToTileCentre()
-//            
-//            ghost.lastDecisionColumn = column
-//            ghost.lastDecisionRow = row
-//            
-//            if let newDirection = scatterDirection(for: ghost) {
-//                ghost.direction = newDirection
-//            }
-////            if let newDirection = randomDirection(for: ghost) {
-////                ghost.direction = newDirection
-////            }
-//        }
         ghost.move(deltaTime: dt)
         
     }
@@ -845,5 +827,12 @@ extension GameManager {
         }
 
         return bestDirection
+    }
+    
+    func isGhostRedZone(column: Int, row: Int) -> Bool {
+        let inHorizontalRange = (10...18).contains(column)
+        let inRestrictedRow = row == 10 || row == 22
+
+        return inHorizontalRange && inRestrictedRow
     }
 }

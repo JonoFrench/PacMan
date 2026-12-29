@@ -16,6 +16,7 @@ class GameManager {
     var fx:SoundFX = SoundFX()
     var metrics:LayoutMetrics?
     var gameState:GameState = .intro
+    var padPlay = false
     var lives:Int = GameConstants.Game.Lives
     var nextLifeScore = 10000
     var score: Int = 0 {
@@ -155,6 +156,7 @@ class GameManager {
         ///Here we go, lets have a nice DisplayLink to update our model with the screen refresh.
         let displayLink:CADisplayLink = CADisplayLink(target: self, selector: #selector(refreshModel))
         displayLink.add(to: .main, forMode:.common)
+        notificationObservers()
         loadTiles()
         loadFruit()
         loadScores()
@@ -187,6 +189,10 @@ class GameManager {
         resetGhostModes()
         setSprites()
         start()
+    }
+    
+    func play(){
+        reset()
     }
     
     ///Reseting the game to go again.
@@ -264,50 +270,7 @@ class GameManager {
             }
             // Start frightened mode
             startFrightenedMode()
-            //            fx.intermissionSound()
-            //Set ghosts to scared.
-            //            frightState = true
-            //            ghostCaught = 0
-            //            setFrightTimeForLevel()
-            //            for ghost in ghostSprites {
-            //
-            //                switch ghost.ghostState {
-            //
-            //                case .wandering, .chasing:
-            //
-            //                    ghost.ghostState = .scared
-            //                    ghost.flashing = false
-            //                    ghost.flash = false
-            //
-            //                    // Reverse direction when frightened begins
-            //                    ghost.direction = reverseDirection(ghost.direction)
-            //
-            //                default:
-            //                    break
-            //                }
-            //            }
-            ////            for ghost in ghostSprites {
-            ////                ghost.ghostState = .scared
-            ////                ghost.flashing = false
-            ////                ghost.flash = false
-            ////            }
-            //            Task { @MainActor in
-            //                try? await Task.sleep(for: .seconds(flashingTime))
-            //                for ghost in ghostSprites {
-            //                    if ghost.ghostState == .scared {
-            //                        ghost.flashing = true
-            //                    }
-            //                }
-            //            }
-            //            Task { @MainActor in
-            //                try? await Task.sleep(for: .seconds(totalTime))
-            //                for ghost in ghostSprites {
-            //                    if ghost.ghostState == .scared {
-            //                        ghost.flashing = false
-            //                        ghost.flash = false
-            //                        ghost.ghostState = .wandering
-            //                    }
-            //                }
+
             Task { @MainActor in
                 
                 try? await Task.sleep(for: .seconds(totalTime))
@@ -439,6 +402,16 @@ class GameManager {
             return false
         }
         
+        if direction == .up &&
+            sprite is GhostSprite &&
+            isGhostRedZone(column: targetX, row: targetY) {
+
+            if let ghost = sprite as? GhostSprite,
+               ghost.ghostState != .scared {
+                return false
+            }
+        }
+        
         let characters = Array(workingMap[targetY])
         
         let targetTile = characters[targetX]
@@ -544,7 +517,7 @@ class GameManager {
     
     func automaticDirection() -> Direction? {
         guard let pacManSprite else { return nil }
-        
+        guard !padPlay else {return nil} 
         let reverseDirection: Direction
         
         switch pacManSprite.direction {
@@ -596,7 +569,7 @@ class GameManager {
                 updatePacMan(deltaTime: dt)
                 updateGhosts(deltaTime: dt)
                 checkPacManEatingGhosts()
-//                checkPacManCaught()
+                checkPacManCaught()
                 checkCollectFruit()
             }
             if let pacManSprite {

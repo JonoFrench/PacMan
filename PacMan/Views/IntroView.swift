@@ -108,23 +108,34 @@ struct IntroView: View {
                 }
             }
             Spacer()
-            Text("(c) Namco 1980")
-                .font(.custom("Emulogic", size: metrics.isPad ? 24 : 12))
-                .foregroundStyle(Color.pink)
-                .multilineTextAlignment(.center)
+            MarqueeView(
+                text: "SwiftUI version of the Original 1980 Namco Pac-Man by Jonathan French 2026"
+            ) {
+            }
+            .frame(maxWidth: .infinity)
+//            Text("(c) Namco 1980")
+//                .font(.custom("Emulogic", size: metrics.isPad ? 24 : 12))
+//                .foregroundStyle(Color.pink)
+//                .multilineTextAlignment(.center)
             Spacer()
-            
-            Button(action: {
-                introTask?.cancel()
-                introTask = nil
-                manager.reset()
-            }) {
-                Text("Play")
-                    .font(.custom("Emulogic", size: metrics.isPad ? 24 : 12))
-                    .padding()
-                    .background(Color.gray)
+            if !metrics.isPad {
+                Button(action: {
+                    introTask?.cancel()
+                    introTask = nil
+                    manager.padPlay = true
+                    manager.play()
+                }) {
+                    Text("Play")
+                        .font(.custom("Emulogic", size: metrics.isPad ? 24 : 12))
+                        .padding()
+                        .background(Color.gray)
+                        .foregroundColor(.white)
+                        .cornerRadius(8)
+                }
+            } else {
+                Text("Press A To Start")
+                    .font(.custom("Emulogic", size: 24))
                     .foregroundColor(.white)
-                    .cornerRadius(8)
             }
             Spacer()
         }.frame(width: metrics.width, height: metrics.height)

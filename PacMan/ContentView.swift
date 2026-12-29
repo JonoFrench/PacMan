@@ -27,7 +27,6 @@ struct ContentView: View {
                     manager.metrics = metrics
                     manager.tileSize = metrics.width / CGFloat(GameConstants.Screen.Width)
                     manager.gameSpeed = GameConstants.Game.BaseSpeed * (manager.tileSize / GameConstants.Game.OriginalTileSize)
-
                     print("tilesize \(manager.tileSize) gameSpeed \(manager.gameSpeed)")
 
                 }
